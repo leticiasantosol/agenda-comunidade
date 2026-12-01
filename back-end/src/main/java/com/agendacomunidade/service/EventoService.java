@@ -39,5 +39,20 @@ public class EventoService {
     public boolean excluirEvento(Long id) {
         return eventos.removeIf(evento -> evento.getId().equals(id));
     }
+
+    public Evento editarEvento(Long id, Evento novosDados) {
+        Evento eventoExistente = buscarEventoPorId(id);
+
+        if (eventoExistente == null) {
+            return null;
+        }
+
+        eventoExistente.setTitulo(novosDados.getTitulo());
+        eventoExistente.setData(novosDados.getData());
+        eventoExistente.setHorario(novosDados.getHorario());
+        eventoExistente.setLocal(novosDados.getLocal());
+
+        return eventoExistente;
+    }
 }
 
