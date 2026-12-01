@@ -3,16 +3,16 @@ import jakarta.validation.constraints.NotBlank;
 
 public class Evento {
 
-    @NotBlank
+    @NotBlank(message = "O título do evento deve ser informado.")
     private String titulo;
 
-    @NotBlank
+    @NotBlank(message = "A data do evento deve ser informada.")
     private String data;
 
-    @NotBlank
+    @NotBlank(message = "O horário do evento deve ser informado.")
     private String horario;
 
-    @NotBlank
+    @NotBlank(message = "O local do evento deve ser informado.")
     private String local;
 
     private Long id;
