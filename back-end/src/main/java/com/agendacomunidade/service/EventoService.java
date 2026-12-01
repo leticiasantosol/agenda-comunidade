@@ -35,5 +35,9 @@ public class EventoService {
 
         return evento;
     }
+
+    public boolean excluirEvento(Long id) {
+        return eventos.removeIf(evento -> evento.getId().equals(id));
+    }
 }
 

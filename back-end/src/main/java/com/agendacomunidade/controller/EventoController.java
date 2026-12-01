@@ -2,6 +2,7 @@ package com.agendacomunidade.controller;
 
 import com.agendacomunidade.model.Evento;
 import com.agendacomunidade.service.EventoService;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,6 +33,11 @@ public class EventoController {
     @GetMapping("/eventos/{id}")
     public Evento buscarEventoPorId(@PathVariable Long id) {
         return eventoService.buscarEventoPorId(id);
+    }
+
+    @DeleteMapping("/eventos/{id}")
+    public boolean excluirEvento(@PathVariable Long id) {
+        return eventoService.excluirEvento(id);
     }
 }
 
