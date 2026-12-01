@@ -2,6 +2,8 @@ package com.agendacomunidade.controller;
 
 import com.agendacomunidade.model.Evento;
 import com.agendacomunidade.service.EventoService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,23 +29,46 @@ public class EventoController {
     }
 
     @PostMapping("/eventos")
-    public Evento cadastrarEvento(@RequestBody Evento evento) {
-        return eventoService.cadastrarEvento(evento);
+    public ResponseEntity<Evento> cadastrarEvento(@RequestBody Evento evento) {
+        Evento novoEvento = eventoService.cadastrarEvento(evento);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(novoEvento);
     }
 
     @GetMapping("/eventos/{id}")
-    public Evento buscarEventoPorId(@PathVariable Long id) {
-        return eventoService.buscarEventoPorId(id);
+    public ResponseEntity<Evento> buscarEventoPorId(@PathVariable Long id) {
+        Evento evento = eventoService.buscarEventoPorId(id);
+
+        if (evento == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(evento);
     }
 
     @DeleteMapping("/eventos/{id}")
-    public boolean excluirEvento(@PathVariable Long id) {
-        return eventoService.excluirEvento(id);
+    public ResponseEntity<Void> excluirEvento(@PathVariable Long id) {
+        boolean excluido = eventoService.excluirEvento(id);
+
+        if (!excluido) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/eventos/{id}")
-    public Evento editarEvento(@PathVariable Long id, @RequestBody Evento novosDados) {
-        return eventoService.editarEvento(id, novosDados);
+    public ResponseEntity<Evento> editarEvento(
+            @PathVariable Long id,
+            @RequestBody Evento novosDados) {
+
+        Evento evento = eventoService.editarEvento(id, novosDados);
+
+        if (evento == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(evento);
     }
 }
 
