@@ -17,6 +17,16 @@ public class EventoService {
         return eventos;
     }
 
+    public Evento buscarEventoPorId(Long id) {
+        for (Evento evento : eventos) {
+            if (evento.getId().equals(id)) {
+                return evento;
+            }
+        }
+
+        return null;
+    }
+
     public Evento cadastrarEvento(Evento evento) {
         evento.setId(proximoId);
         proximoId++;
