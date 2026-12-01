@@ -1,10 +1,20 @@
 package com.agendacomunidade.model;
+import jakarta.validation.constraints.NotBlank;
 
 public class Evento {
+
+    @NotBlank
     private String titulo;
+
+    @NotBlank
     private String data;
+
+    @NotBlank
     private String horario;
+
+    @NotBlank
     private String local;
+
     private Long id;
 
     public Evento() {

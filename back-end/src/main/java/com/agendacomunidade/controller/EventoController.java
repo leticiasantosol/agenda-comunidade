@@ -2,6 +2,7 @@ package com.agendacomunidade.controller;
 
 import com.agendacomunidade.model.Evento;
 import com.agendacomunidade.service.EventoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,7 +30,7 @@ public class EventoController {
     }
 
     @PostMapping("/eventos")
-    public ResponseEntity<Evento> cadastrarEvento(@RequestBody Evento evento) {
+    public ResponseEntity<Evento> cadastrarEvento(@Valid @RequestBody Evento evento) {
         Evento novoEvento = eventoService.cadastrarEvento(evento);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(novoEvento);
@@ -60,7 +61,7 @@ public class EventoController {
     @PutMapping("/eventos/{id}")
     public ResponseEntity<Evento> editarEvento(
             @PathVariable Long id,
-            @RequestBody Evento novosDados) {
+            @Valid @RequestBody Evento novosDados) {
 
         Evento evento = eventoService.editarEvento(id, novosDados);
 
