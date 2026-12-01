@@ -9,6 +9,8 @@ import java.util.List;
 @Service
 public class EventoService {
 
+    private Long proximoId = 1L;
+
     private List<Evento> eventos = new ArrayList<>();
 
     public List<Evento> listarEventos() {
@@ -16,7 +18,11 @@ public class EventoService {
     }
 
     public Evento cadastrarEvento(Evento evento) {
+        evento.setId(proximoId);
+        proximoId++;
+
         eventos.add(evento);
+
         return evento;
     }
 }
