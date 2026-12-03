@@ -20,14 +20,17 @@
 
   <main id="inicio" class="container layout-principal">
     <section class="painel cadastro" aria-labelledby="titulo-formulario">
-      <p class="rotulo">NOVO EVENTO</p>
+      <p class="rotulo" id="rotulo-formulario">NOVO EVENTO</p>
       <h1 id="titulo-formulario">Cadastre um evento</h1>
-      <p class="texto-apoio">Preencha os dados para adicionar um encontro à agenda.</p>
+      <p class="texto-apoio" id="texto-apoio">
+        Preencha os dados para adicionar um encontro à agenda.
+      </p>
 
       <form id="form-evento" novalidate>
         <div class="campo">
           <label for="titulo">Título do evento</label>
-          <input id="titulo" name="titulo" type="text" placeholder="Ex.: Workshop de Java" required>
+          <input id="titulo" name="titulo" type="text"
+                 placeholder="Ex.: Workshop de Java" required>
         </div>
 
         <div class="campos-linha">
@@ -43,14 +46,24 @@
 
         <div class="campo">
           <label for="local">Local</label>
-          <input id="local" name="local" type="text" placeholder="Ex.: Online - Discord" required>
+          <input id="local" name="local" type="text"
+                 placeholder="Ex.: Online - Discord" required>
         </div>
 
-        <p id="mensagem-erro" class="mensagem mensagem-erro" role="alert" aria-live="polite"></p>
-        <button type="submit">Cadastrar evento <span aria-hidden="true">→</span></button>
+        <p id="mensagem-erro" class="mensagem mensagem-erro"
+           role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="botao-submit">
+          Cadastrar evento <span aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" id="botao-cancelar" class="botao-cancelar" hidden>
+          Cancelar edição
+        </button>
       </form>
 
-      <p id="mensagem-sucesso" class="mensagem mensagem-sucesso" role="status" aria-live="polite"></p>
+      <p id="mensagem-sucesso" class="mensagem mensagem-sucesso"
+         role="status" aria-live="polite"></p>
     </section>
 
     <section class="eventos" aria-labelledby="titulo-eventos">
@@ -67,9 +80,12 @@
   </main>
 
   <footer>
-    <div class="container">Agenda Comunidade · Seu próximo encontro começa aqui.</div>
+    <div class="container">
+      Agenda Comunidade · Seu próximo encontro começa aqui.
+    </div>
   </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
+
