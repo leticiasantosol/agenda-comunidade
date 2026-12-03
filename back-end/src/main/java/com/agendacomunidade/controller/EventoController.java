@@ -38,13 +38,9 @@ public class EventoController {
 
     @GetMapping("/eventos/{id}")
     public ResponseEntity<Evento> buscarEventoPorId(@PathVariable Long id) {
-        Evento evento = eventoService.buscarEventoPorId(id);
-
-        if (evento == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(evento);
+        return eventoService.buscarEventoPorId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/eventos/{id}")

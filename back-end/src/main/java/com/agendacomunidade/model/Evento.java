@@ -1,6 +1,13 @@
 package com.agendacomunidade.model;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
+@Entity
+@Table(name = "eventos")
 public class Evento {
 
     @NotBlank(message = "O título do evento deve ser informado.")
@@ -15,6 +22,8 @@ public class Evento {
     @NotBlank(message = "O local do evento deve ser informado.")
     private String local;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     public Evento() {

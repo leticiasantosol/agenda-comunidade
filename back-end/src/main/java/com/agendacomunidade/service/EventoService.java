@@ -1,58 +1,57 @@
 package com.agendacomunidade.service;
 
 import com.agendacomunidade.model.Evento;
+import com.agendacomunidade.repository.EventoRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EventoService {
 
-    private Long proximoId = 1L;
+    private final EventoRepository eventoRepository;
 
-    private List<Evento> eventos = new ArrayList<>();
-
-    public List<Evento> listarEventos() {
-        return eventos;
+    public EventoService(EventoRepository eventoRepository) {
+        this.eventoRepository = eventoRepository;
     }
 
-    public Evento buscarEventoPorId(Long id) {
-        for (Evento evento : eventos) {
-            if (evento.getId().equals(id)) {
-                return evento;
-            }
-        }
+    public List<Evento> listarEventos() {
+        return eventoRepository.findAll();
+    }
 
-        return null;
+    public Optional<Evento> buscarEventoPorId(Long id) {
+        return eventoRepository.findById(id);
     }
 
     public Evento cadastrarEvento(Evento evento) {
-        evento.setId(proximoId);
-        proximoId++;
-
-        eventos.add(evento);
-
-        return evento;
+        return eventoRepository.save(evento);
     }
 
     public boolean excluirEvento(Long id) {
-        return eventos.removeIf(evento -> evento.getId().equals(id));
+        if (!eventoRepository.existsById(id)) {
+            return false;
+        }
+
+        eventoRepository.deleteById(id);
+        return true;
     }
 
     public Evento editarEvento(Long id, Evento novosDados) {
-        Evento eventoExistente = buscarEventoPorId(id);
+        Optional<Evento> resultado = eventoRepository.findById(id);
 
-        if (eventoExistente == null) {
+        if (resultado.isEmpty()) {
             return null;
         }
+
+        Evento eventoExistente = resultado.get();
 
         eventoExistente.setTitulo(novosDados.getTitulo());
         eventoExistente.setData(novosDados.getData());
         eventoExistente.setHorario(novosDados.getHorario());
         eventoExistente.setLocal(novosDados.getLocal());
 
-        return eventoExistente;
+        return eventoRepository.save(eventoExistente);
     }
 }
 
