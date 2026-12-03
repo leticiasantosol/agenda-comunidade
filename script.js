@@ -1,14 +1,30 @@
-const eventos = [
-  { titulo: "Introdução ao Spring Boot", data: "2026-10-03", horario: "19:00", local: "Online - Discord" },
-  { titulo: "Café com Tecnologia", data: "2026-10-12", horario: "09:30", local: "Hub de Inovação" },
-  { titulo: "Workshop de JavaScript", data: "2026-10-18", horario: "14:00", local: "Sala Comunidade" }
-];
+const API_URL = "http://localhost:8080/eventos";
+
+let eventos = [];
 
 const formulario = document.querySelector("#form-evento");
 const listaEventos = document.querySelector("#lista-eventos");
 const contadorEventos = document.querySelector("#contador-eventos");
 const mensagemErro = document.querySelector("#mensagem-erro");
 const mensagemSucesso = document.querySelector("#mensagem-sucesso");
+
+async function carregarEventos() {
+  try {
+    const resposta = await fetch(API_URL);
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível carregar os eventos.");
+    }
+
+    eventos = await resposta.json();
+
+    exibirEventos();
+
+  } catch (erro) {
+    console.error("Erro ao carregar eventos:", erro);
+    mensagemErro.textContent = "Não foi possível carregar os eventos.";
+  }
+}
 
 function formatarData(data) {
   return new Date(`${data}T00:00:00`).toLocaleDateString("pt-BR", {
@@ -51,7 +67,7 @@ function exibirEventos() {
     .forEach((evento) => listaEventos.appendChild(criarCartaoEvento(evento)));
 }
 
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   mensagemErro.textContent = "";
   mensagemSucesso.textContent = "";
@@ -68,11 +84,29 @@ formulario.addEventListener("submit", (evento) => {
     return;
   }
 
-  eventos.push(novoEvento);
-  exibirEventos();
+  try {
+  const resposta = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(novoEvento)
+  });
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível cadastrar o evento.");
+  }
+
   formulario.reset();
   mensagemSucesso.textContent = "Evento cadastrado com sucesso!";
   formulario.titulo.focus();
+
+  await carregarEventos();
+
+} catch (erro) {
+  console.error("Erro ao cadastrar evento:", erro);
+  mensagemErro.textContent = "Não foi possível cadastrar o evento.";
+}
 });
 
-exibirEventos();
+carregarEventos();
