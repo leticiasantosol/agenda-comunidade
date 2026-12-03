@@ -1,6 +1,7 @@
 package com.agendacomunidade.exception;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -23,6 +24,17 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.badRequest().body(erros);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Map<String, String>> tratarErroDeLeitura(
+            HttpMessageNotReadableException ex) {
+
+        Map<String, String> erro = new HashMap<>();
+
+        erro.put("mensagem", "O corpo da requisição contém um JSON inválido.");
+
+        return ResponseEntity.badRequest().body(erro);
     }
 
     @ExceptionHandler(Exception.class)
